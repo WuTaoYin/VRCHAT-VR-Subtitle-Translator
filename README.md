@@ -1,8 +1,10 @@
-# VR Subtitle Translator
+# VR Subtitle Translator · VRChat 实时字幕翻译器
 
-**专为 VRChat 头显玩家制作的实时语音字幕翻译器。**
+**专为 VRChat 头显玩家制作的双向语音翻译工具。** 用 Soniox 识别你和其他玩家的语音，用 DeepSeek 翻译，在 SteamVR 头显内显示原文、译文或双语字幕。支持 Windows 10/11 x64，也可以把自己的译文通过 OSC 发到 VRChat ChatBox。
 
 **[下载 Windows x64 内测版 v1.95](https://github.com/WuTaoYin/VRCHAT-VR-Subtitle-Translator/releases/download/v1.95/VRSubtitleTranslator-v1.95-Windows-x64.zip)** · [查看发布说明](https://github.com/WuTaoYin/VRCHAT-VR-Subtitle-Translator/releases/tag/v1.95)
+
+Real-time VRChat voice translation with a SteamVR subtitle overlay and optional OSC ChatBox output. [English README](README.en.md)
 
 完整解压 ZIP，保留 EXE 同级的 `_internal/` 文件夹，再双击 `VRSubtitleTranslator_v1.95.exe`。
 
@@ -68,6 +70,20 @@
 先在 VRChat 启用 OSC，再到翻译器的「④ 输出」勾选「启用 OSC 输出」和「VRChat 原生 ChatBox」，默认端口为 `9000`。首次测试可以关闭自动发送，核对自己的译文后，在主窗口点「发送到聊天框」，请对方确认能看到。头显字幕个人可见，ChatBox 会显示给附近玩家。
 
 具体按键、头显阅读体验检查以及故障定位见 [详细教程](docs/tutorial.md)。
+
+## VRChat 字幕常见问题
+
+### VRChat 里怎么实时翻译外国玩家的语音？
+
+在「② 链路」将扬声器设为 Soniox，主窗口选择实际播放 VRChat 声音的 Windows 输出设备。在「③ 翻译」配置 DeepSeek，并把「对方说的话」设成翻译成中文。Soniox 自动检测语种，对方说的外语会显示为中文字幕。 [识别与翻译设置](docs/tutorial.md)
+
+### SteamVR 头显里怎么显示双语字幕？
+
+连接头显并启动 SteamVR，在「⑤ VR 字幕」启用 SteamVR Overlay。将需要显示的方向设为「双语」。同时监听自己和对方时，可以把两路字幕放在上下两个区域。 [头显字幕设置](docs/tutorial.md#6-启用头显字幕)
+
+### 对方能看到我在 VRChat 里的译文吗？
+
+SteamVR 叠加字幕供你自己阅读。要让附近玩家看到你的译文，可以在 VRChat 开启 OSC，并在本程序的「④ 输出」启用 VRChat ChatBox。 [ChatBox 设置](docs/tutorial.md#8-可选发送到-vrchat-chatbox)
 
 讯飞客户端的逆向协议范围和本项目的二次开发内容见
 [讯飞逆向与二次开发说明](docs/xunfei-reverse-engineering.md)。

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "vr-subtitle-translator"
 version = "1.95.0"
-description = "Real-time VR speech subtitles, translation, SteamVR Overlay and VRChat OSC output"
+description = "Real-time VRChat voice translation for Windows with a SteamVR subtitle overlay and OSC ChatBox output"
 requires-python = ">=3.10"
 dependencies = [
   "numpy>=2.0",
