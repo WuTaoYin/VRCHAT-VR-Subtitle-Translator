@@ -35,4 +35,6 @@ Your SteamVR subtitle overlay is local to your headset. Enable OSC ChatBox to sh
 
 The recommended setup uses your own Soniox and DeepSeek API keys. Soniox receives the audio from the selected inputs. DeepSeek receives the transcript for translation. The speaker input captures audio played by the selected Windows device, including other apps using it.
 
+The app also includes an optional iFlytek speech recognition engine with a fixed recognition language for each input. Research on iFlytek IME speech recognition is available in a separate repository. [iFlytek IME speech-to-text research](https://github.com/WuTaoYin/xunfei-ime-stt-reverse) · [Integration notes in Chinese](docs/xunfei-reverse-engineering.md)
+
 [Detailed setup in Chinese](docs/tutorial.md) · [Build from source](docs/build.md) · [Report an issue](https://github.com/WuTaoYin/VRCHAT-VR-Subtitle-Translator/issues/new/choose)

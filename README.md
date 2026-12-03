@@ -20,7 +20,7 @@ Real-time VRChat voice translation with a SteamVR subtitle overlay and optional 
 
 跨语言 VR 对话推荐 **Soniox 识别 + DeepSeek 翻译**。Soniox 把语音转成原文并自动识别语种，DeepSeek 再按双方各自的目标语言生成译文。首次设置可以按下面的中英互译示例操作。
 
-讯飞识别来自早期 VRChat 讯飞识别项目的输入法云识别逆向客户端。v1.95 在原有整段识别流程上增加了超时、重试、错误分类、结果去重和编码器复用，并接入麦克风和扬声器两条链路。按维护者的使用体验，普通话表现较好，英语之外的外语表现较弱。跨语言 VR 对话推荐使用上面的 Soniox + DeepSeek 配置。
+讯飞识别来自早期 VRChat 讯飞识别项目的输入法云识别逆向客户端。v1.95 在原有整段识别流程上增加了超时、重试、错误分类、结果去重和编码器复用，并接入麦克风和扬声器两条链路。按维护者的使用体验，普通话表现较好，英语之外的外语表现较弱。跨语言 VR 对话推荐使用上面的 Soniox + DeepSeek 配置。 [独立讯飞研究仓库](https://github.com/WuTaoYin/xunfei-ime-stt-reverse) · [本项目的讯飞集成说明](docs/xunfei-reverse-engineering.md)
 
 ## 项目状态与发布说明
 
@@ -84,9 +84,6 @@ Real-time VRChat voice translation with a SteamVR subtitle overlay and optional 
 ### 对方能看到我在 VRChat 里的译文吗？
 
 SteamVR 叠加字幕供你自己阅读。要让附近玩家看到你的译文，可以在 VRChat 开启 OSC，并在本程序的「④ 输出」启用 VRChat ChatBox。 [ChatBox 设置](docs/tutorial.md#8-可选发送到-vrchat-chatbox)
-
-讯飞客户端的逆向协议范围和本项目的二次开发内容见
-[讯飞逆向与二次开发说明](docs/xunfei-reverse-engineering.md)。
 
 ## 目录结构
 
