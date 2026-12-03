@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>VR Subtitle Translator 使用教程</title>
+  <style>
+    :root { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; color: #24292f; background: #f6f8fa; line-height: 1.7; }
+    body { margin: 0; }
+    main { max-width: 900px; margin: 0 auto; padding: 28px 20px 56px; }
+    header, section { background: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 20px 24px; margin-bottom: 16px; }
+    header { border-top: 4px solid #218bff; }
+    h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.3; }
+    h2 { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid #d8dee4; font-size: 20px; }
+    h3 { margin: 18px 0 6px; font-size: 17px; }
+    p, ul, ol { margin: 8px 0; }
+    li { margin: 5px 0; }
+    code { padding: 2px 5px; border-radius: 4px; background: #eff2f5; font-family: Consolas, monospace; overflow-wrap: anywhere; }
+    .lead { font-size: 17px; }
+    .callout { border-left: 4px solid #218bff; background: #f0f6fc; padding: 10px 14px; margin: 12px 0; }
+    .warning { border-left-color: #d1242f; background: #fff1f0; }
+    .muted { color: #59636e; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+    th, td { border: 1px solid #d0d7de; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f6f8fa; }
+    @media (max-width: 600px) {
+      main { padding: 12px 10px 32px; }
+      header, section { padding: 16px; }
+      h1 { font-size: 24px; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>VR Subtitle Translator</h1>
+    <p class="lead">像看视频一样，在 VR 里看懂实时对话。用 <b>Soniox 识别 + DeepSeek 翻译</b>，在头显里分别阅读自己和对方的原文、译文或双语字幕。</p>
+    <div class="callout warning">旧 v1.95 内测 EXE 可能包含旧讯飞凭据。公开发布使用经检查的新构建。</div>
+  </header>
+
+  <section>
+    <h2>1. 准备 API Key</h2>
+    <ol>
+      <li>在 Soniox 控制台创建 API Key，用于实时语音识别。</li>
+      <li>在 DeepSeek 开放平台创建 API Key，用于文本翻译，并确认账户已开通 API 服务。</li>
+      <li>计费、额度、地区可用性和数据保留规则以服务商当前控制台说明为准。</li>
+    </ol>
+    <p>不要把 Key 发给他人或提交到 GitHub。软件的 <code>config.json</code> 会保存在本地，分享程序目录或诊断文件前先检查是否包含敏感信息。识别服务会收到音频，翻译服务会收到识别文本。</p>
+  </section>
+
+  <section>
+    <h2>2. 安装与启动</h2>
+    <p>使用 Python 源码时，按项目中的构建说明安装依赖并启动。使用 Windows 发行版时，解压完整发布文件夹。onedir 程序需要保留 EXE 旁边的 <code>_internal</code> 文件夹，不能单独复制 EXE。</p>
+    <p>使用 VR 字幕前先启动 SteamVR 并连接头显。ChatBox 输出需要 VRChat 正在运行且 OSC 可用。应用通常按普通权限运行。</p>
+  </section>
+
+  <section>
+    <h2>3. 配置 Soniox 识别</h2>
+    <ol>
+      <li>主窗口点击“打开设置”，进入 <code>② 链路</code>。</li>
+      <li>将“麦克风链路（我说的话）”和“扬声器链路（对方说的话）”设为“Soniox（自动识别语种）”。不使用的方向可以不启用。</li>
+      <li>在“Soniox 设置（两条链路共用）”填入 Soniox API Key。代理按网络环境填写，留空表示直连。</li>
+      <li>取消勾选“用 Soniox 自带翻译（不勾＝由本程序翻译，推荐）”，由下一步的 DeepSeek 负责翻译。</li>
+    </ol>
+    <p>Soniox 会自动检测语种。<code>① 识别</code> 中的麦克风和扬声器识别语言选项只对讯飞引擎生效。</p>
+  </section>
+
+  <section>
+    <h2>4. 配置 DeepSeek 翻译</h2>
+    <ol>
+      <li>进入 <code>③ 翻译</code>，服务商模板选择“DeepSeek”。</li>
+      <li>确认 Base URL 为 <code>https://api.deepseek.com</code>，模型名为 <code>deepseek-chat</code>，填入 DeepSeek API Key。</li>
+      <li>点击“测试连接”，确认成功。勾选“启用翻译”，并将“翻译引擎”设为“AI 翻译”。</li>
+      <li>在“我说的话”区域设置你说的语言及目标语言。例如中文 → 英语。</li>
+      <li>在“对方说的话”区域设置目标语言，例如中文。使用 Soniox 时，对方的原语言会自动识别。</li>
+    </ol>
+    <p>先用英语和中文固定目标验证完整流程，再按需要使用多人多语种房间选项。若源语言和目标语言相同，程序可能直接显示原文。</p>
+  </section>
+
+  <section>
+    <h2>5. 选择设备并监听</h2>
+    <ul>
+      <li><b>麦克风 —— 我说的话：</b>采集你的语音。</li>
+      <li><b>扬声器 —— 对方说的话：</b>通过系统回环采集电脑播放的声音。要选择实际播放 VRChat 声音的设备。</li>
+      <li>两项都勾选会同时运行两条链路。VR 双面板可以分别显示两个方向。</li>
+    </ul>
+    <p>在“音频设备”中选好输入输出设备。设备列表未更新时点击“刷新设备”。开始监听后先说一句短话，再检查主窗口的原文和译文。</p>
+  </section>
+
+  <section>
+    <h2>6. 启用头显字幕</h2>
+    <ol>
+      <li>打开 <code>设置 → ⑤ VR 字幕</code>，勾选“启用 VR 头显字幕（SteamVR Overlay）”。</li>
+      <li>“我说的话显示”可选“双语”；“对方说的话显示”可选“仅译文”。</li>
+      <li>Soniox 的上屏方式选“实时更新”可边说边更新；“满即上屏”会等文本收齐再显示。</li>
+      <li>根据头显画面调整字幕宽度、距离和不透明度。外观窗口可调字号、颜色、高度和历史句数。</li>
+      <li>点击设置窗口底部“保存并应用”，回到主窗口点击“开始监听”。</li>
+    </ol>
+    <p>若 SteamVR Overlay 未出现，确认 SteamVR 正在运行且头显已连接，再重启 SteamVR 和应用测试。Overlay 仅显示在本机头显。</p>
+  </section>
+
+  <section>
+    <h2>7. 使用已集成的讯飞逆向识别客户端</h2>
+    <p>讯飞模块来自早期 VRChat 讯飞识别项目的输入法云识别逆向客户端。v1.95 已把它接入麦克风和扬声器链路，支持超时、重试、故障提示和结果去重。按维护者的使用体验，普通话表现较好，英语之外的外语表现较弱。多语种交流按第 3、4 节配置 Soniox 和 DeepSeek。</p>
+    <h3>7.1 每台机器配置凭据</h3>
+    <ol>
+      <li>创建 <code>xunfei_credentials.json</code>，或使用源码仓库的 <code>xunfei_credentials.example.json</code> 作为模板。</li>
+      <li>源码运行时将文件放到 <code>src/</code>，使用 onedir EXE 时放到 EXE 同级目录。</li>
+      <li>填写对该服务有授权的 <code>api_key</code>、<code>api_secret</code> 和 <code>app_id</code>。普通讯飞开放平台凭据与这个旧客户端的兼容性尚未验证。</li>
+      <li>也可以设置 <code>XUNFEI_API_KEY</code>、<code>XUNFEI_API_SECRET</code>、<code>XUNFEI_APP_ID</code>，或用 <code>XUNFEI_CREDENTIALS_FILE</code> 指定文件路径。改完后重启程序。</li>
+    </ol>
+    <h3>7.2 在软件中选择讯飞</h3>
+    <ol>
+      <li>在 <code>② 链路</code> 将要使用固定语种识别的链路切换为“讯飞”。</li>
+      <li>在 <code>① 识别</code> 为对应链路设置固定语种，例如“普通话”。</li>
+      <li>外国参与者语种变化时，将扬声器链路保留为 Soniox 自动识别。</li>
+      <li>翻译继续在 <code>③ 翻译</code> 使用 DeepSeek 设置。</li>
+      <li>保存并应用，重新开始监听并检查日志。</li>
+    </ol>
+    <p>真实凭据和 <code>xunfei_uid.txt</code> 只保存在本机。不要把它们提交到 GitHub 或随诊断日志上传。</p>
+  </section>
+
+  <section>
+    <h2>8. 可选：VRChat ChatBox</h2>
+    <ol>
+      <li>进入 <code>设置 → ④ 输出</code>，启用 OSC 输出和 VRChat 原生 ChatBox。</li>
+      <li>默认 ChatBox 端口为 <code>9000</code>。确认 VRChat OSC 已开启。</li>
+      <li>默认不发送扬声器链路内容。保持“把扬声器听到的内容也发到聊天框”关闭，以免将他人语音作为自己的发言发送。</li>
+      <li>可关闭自动发送，先在主窗口检查译文，再手动点击“发送到聊天框”。</li>
+    </ol>
+    <p>ChatBox 内容会显示给其他玩家。头显 Overlay 和 ChatBox 是独立输出，可以只启用其中一种。</p>
+  </section>
+
+  <section>
+    <h2>9. 排障</h2>
+    <table>
+      <thead><tr><th>现象</th><th>检查</th></tr></thead>
+      <tbody>
+        <tr><td>麦克风没有识别</td><td>主界面是否勾选麦克风，设备是否正确，Windows 麦克风权限是否开启；在 <code>① 识别</code> 检查静音阈值。</td></tr>
+        <tr><td>对方声音没有识别</td><td>是否勾选扬声器，回环设备是否是 VRChat 当前使用的输出设备。</td></tr>
+        <tr><td>Soniox 连接失败</td><td>检查 Soniox Key、网络和代理。修改代理后保存并重新开始监听。</td></tr>
+        <tr><td>有原文，没有译文</td><td>检查 <code>③ 翻译</code> 的 Key、Base URL、模型、启用翻译和“AI 翻译”选项，然后点击“测试连接”。</td></tr>
+        <tr><td>翻译方向不对</td><td>分别检查“我说的话”和“对方说的话”的翻译目标。</td></tr>
+        <tr><td>头显没有字幕</td><td>检查 SteamVR 和头显状态、⑤ 页 Overlay 开关，然后保存并应用。可重新启动 SteamVR。</td></tr>
+        <tr><td>ChatBox 没有输出</td><td>确认 VRChat OSC 已启用，④ 页启用了 OSC 和 ChatBox，端口为 <code>9000</code>。</td></tr>
+      </tbody>
+    </table>
+    <p>仍有问题时，可使用设置窗口的“导出诊断报告”。分享前检查隐私信息。不要公开上传包含 API Key 的 <code>config.json</code>、崩溃转储或旧版可执行文件。</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,117 @@
+{
+  "version": 5,
+  "asr": {
+    "source_type": "mic",
+    "mic_on": true,
+    "spk_on": true,
+    "mic": "",
+    "speaker": "",
+    "lang": "普通话",
+    "mic_lang": "普通话",
+    "spk_lang": "英语",
+    "threshold": "400",
+    "timeout": "1.0",
+    "min_dur": "0.6",
+    "min_dur_ui": 1,
+    "max_dur": "40",
+    "engine": "soniox",
+    "soniox_key": "",
+    "soniox_model": "stt-rt-v5",
+    "soniox_translate": false,
+    "soniox_proxy": "",
+    "mode_memory": {
+      "mic": {
+        "engine": "soniox",
+        "target": "英语",
+        "target2": "",
+        "soniox_translate": false
+      },
+      "speaker": {
+        "engine": "soniox",
+        "target": "中文",
+        "soniox_translate": false
+      }
+    }
+  },
+  "dual": {
+    "enable": true,
+    "mic": {
+      "enable": true,
+      "engine": "soniox",
+      "target": "跟随对方（自动）",
+      "target2": ""
+    },
+    "spk": {
+      "enable": false,
+      "engine": "soniox",
+      "target": "中文",
+      "target2": ""
+    }
+  },
+  "translate": {
+    "enable": true,
+    "source": "中文",
+    "target": "英语",
+    "target2": "",
+    "custom_source": "",
+    "custom_target": "",
+    "my_target": "英语",
+    "my_target2": "",
+    "their_target": "中文",
+    "their_target2": "",
+    "multi_mode": "多语种房间（自动累积）",
+    "room_max": "2",
+    "provider": "DeepSeek",
+    "base_url": "https://api.deepseek.com",
+    "api_key": "",
+    "model": "deepseek-chat",
+    "fallback": "AI 翻译",
+    "enable_ui": true
+  },
+  "osc": {
+    "enable": false,
+    "chatbox": true,
+    "chatbox_port": "9000",
+    "chatbox_max_chars": "140",
+    "spk_to_osc": false,
+    "mute_pause": true,
+    "mute_port": "9001",
+    "typing_indicator": true,
+    "aitalk": true,
+    "aitalk_port": "9101",
+    "speaker": "",
+    "send_mode": "双语",
+    "bilingual_order": "译文在上"
+  },
+  "vr_overlay": {
+    "enable": true,
+    "width_meters": "1.2",
+    "distance": "1.5",
+    "horizontal": "0.0",
+    "vertical": "-0.12",
+    "opacity": "1.0",
+    "font_size": "34",
+    "history_per_zone": "2",
+    "history_count_mode": true,
+    "history_ui": 1,
+    "top_vertical": "0.4",
+    "bottom_vertical": "-0.30",
+    "split_panels": true,
+    "max_lines": "6",
+    "show_mode": "双语",
+    "mic_show": "双语",
+    "spk_show": "仅译文",
+    "max_chars": "400",
+    "flush_mode": "满即上屏",
+    "page_chars": "144",
+    "page_secs": "5",
+    "tex_width": "1024",
+    "tex_height": "512",
+    "bg_color": "#000000",
+    "bg_alpha": "0.0",
+    "text_alpha": "1.0",
+    "orig_color": "#A6E3A1",
+    "trans_color": "#89DCEB",
+    "channel_order": "RGBA"
+  }
+}

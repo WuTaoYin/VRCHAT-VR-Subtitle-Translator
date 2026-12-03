@@ -1,0 +1,8 @@
+numpy>=2.0
+requests>=2.31
+websocket-client>=1.7
+sounddevice>=0.4.6
+soundcard>=0.4.3
+opuslib>=3.0.1
+openvr>=1.26
+Pillow>=10.0
