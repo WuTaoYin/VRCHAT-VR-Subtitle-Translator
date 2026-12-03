@@ -2,6 +2,10 @@
 
 **专为 VRChat 头显玩家制作的实时语音字幕翻译器。**
 
+**[下载 Windows x64 内测版 v1.95](https://github.com/WuTaoYin/VRCHAT-VR-Subtitle-Translator/releases/download/v1.95/VRSubtitleTranslator-v1.95-Windows-x64.zip)** · [查看发布说明](https://github.com/WuTaoYin/VRCHAT-VR-Subtitle-Translator/releases/tag/v1.95)
+
+完整解压 ZIP，保留 EXE 同级的 `_internal/` 文件夹，再双击 `VRSubtitleTranslator_v1.95.exe`。
+
 戴着头显在 VRChat 里和不同语言的玩家聊天时，可以像看视频一样，直接在游戏视野里读字幕。你听到的外语会翻成你选的语言，显示在自己的 SteamVR 头显里。你也可以照常用中文回答，先看一眼自己这句话的译文，再通过 VRChat ChatBox 发给附近的玩家。
 
 比如在公共房间里，有人问 `Want to join us?`，你在头显里看到「要加入我们吗？」。你回答「好，我马上过来」，自己的字幕可以同时显示中文原话和英文译文 `Sure, I'll be right there.`，方便确认后发送。
