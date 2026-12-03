@@ -17,6 +17,3 @@ dependencies = [
   "openvr>=1.26",
   "Pillow>=10.0",
 ]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]

@@ -2,11 +2,17 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   checks:
+    name: Windows offline checks
     runs-on: windows-latest
+    timeout-minutes: 10
     env:
       PYTHONIOENCODING: utf-8
     steps:
@@ -14,7 +20,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install -r requirements.txt
-      - run: python -m compileall -q src tests
-      - run: python tests/test_elevation.py
-      - run: python tests/qa_translate_numeric_test.py
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install runtime dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Check Python syntax
+        run: python -m compileall -q src scripts tests
+      - name: Check Windows permissions
+        run: python tests/test_elevation.py
+      - name: Run application regressions
+        run: python tests/qa_regress_test.py
+      - name: Check translation
+        run: |
+          python tests/qa_translate_numeric_test.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/qa_trans_skip_v191_test.py
+      - name: Check caption rendering and overlay recovery
+        run: |
+          python tests/qa_overlay_test.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/qa_vr_rebuild_fix_test.py
+      - name: Check SteamVR path handling
+        run: python tests/qa_vrpath_v189_test.py

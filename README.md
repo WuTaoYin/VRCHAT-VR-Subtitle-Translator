@@ -87,6 +87,10 @@ docs/       详细教程与构建说明
 
 也可以使用 `XUNFEI_API_KEY`、`XUNFEI_API_SECRET`、`XUNFEI_APP_ID` 三个环境变量，或用 `XUNFEI_CREDENTIALS_FILE` 指定凭据文件路径。项目的 `.gitignore` 已排除本地凭据文件和 UID 缓存。
 
+## 参与贡献
+
+反馈识别、翻译或头显字幕问题时，可以在 GitHub 选「问题反馈」，填写复现步骤和运行环境。提交代码前，可用 Windows CI 的同一组离线检查验证改动。 [反馈问题](https://github.com/WuTaoYin/VRCHAT-VR-Subtitle-Translator/issues/new/choose) · [贡献指南](CONTRIBUTING.md) · [Windows CI](https://github.com/WuTaoYin/VRCHAT-VR-Subtitle-Translator/actions/workflows/ci.yml)
+
 ## 许可
 
 仓库附带 MIT License。讯飞逆向客户端、第三方 SDK、讯飞服务和其他外部服务的使用条件仍由相应权利人和服务条款决定。
